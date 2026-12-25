@@ -1,5 +1,9 @@
 <?php
 
+// Hardened hosts deny executable memory, which makes PCRE JIT emit warnings.
+// Must run before the first preg_* call.
+ini_set("pcre.jit", "0");
+
 date_default_timezone_set('UTC');
 define("LOG_DEBUG_LEVEL", 10);
 define("LOG_ERROR_LEVEL", 40);
